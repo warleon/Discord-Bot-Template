@@ -32,11 +32,9 @@ class EnvManager {
     private constructor() {
         const result = envSchema.safeParse(process.env);
         if (!result.success) {
-            console.error(
-                "Invalid environment variables:",
-                z.treeifyError(result.error),
-            );
-            throw new Error("Invalid environment variables");
+            const message = z.prettifyError(result.error);
+            console.error(`Invalid environment variables:\n${message}`);
+            throw new Error(`Invalid environment variables:\n${message}`);
         }
         this.env = result.data;
     }
